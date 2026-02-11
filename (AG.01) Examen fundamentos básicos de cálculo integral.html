@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoIntegral — Examen lúdico de Cálculo Integral (50 preguntas)</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --soft:#f1f5f9;
+    --soft2:#eef6ff;
+    --line:#cbd5e1;
+    --ink:#0f172a;
+    --muted:#475569;
+    --brand:#2563eb;
+    --brand2:#06b6d4;
+    --good:#16a34a;
+    --bad:#dc2626;
+    --warn:#f59e0b;
+    --shadow: 0 14px 30px rgba(2,6,23,.10);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 15% 10%, rgba(37,99,235,.10), transparent 55%),
+      radial-gradient(900px 500px at 85% 15%, rgba(6,182,212,.10), transparent 55%),
+      radial-gradient(900px 450px at 30% 90%, rgba(34,197,94,.08), transparent 55%),
+      var(--bg);
+  }
+  a{color:inherit}
+  .app{min-height:100%; display:flex; flex-direction:column}
+  header{
+    position:sticky; top:0; z-index:30;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,.78);
+    border-bottom:1px solid rgba(203,213,225,.6);
+  }
+  .topbar{
+    max-width:1180px; margin:0 auto; padding:14px 16px;
+    display:flex; gap:12px; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; gap:12px; align-items:center; min-width:260px;
+  }
+  .logo{
+    width:44px; height:44px; border-radius:14px;
+    background: linear-gradient(135deg, rgba(37,99,235,.16), rgba(6,182,212,.14));
+    border:1px solid rgba(37,99,235,.20);
+    display:grid; place-items:center;
+    box-shadow: 0 10px 18px rgba(2,6,23,.08);
+  }
+  .logo svg{width:26px; height:26px}
+  .brand h1{margin:0; font-size:18px; letter-spacing:.2px}
+  .brand .sub{margin:2px 0 0; font-size:12.5px; color:var(--muted)}
+  .chips{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+  .chip{
+    display:flex; gap:8px; align-items:center;
+    padding:10px 12px; border-radius:999px;
+    background: rgba(241,245,249,.85);
+    border:1px solid rgba(203,213,225,.8);
+    color:var(--muted);
+    font-size:12.5px;
+  }
+  .chip strong{color:var(--ink)}
+  .chip .dot{width:8px; height:8px; border-radius:999px; background:var(--good); box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    border-radius:999px; padding:10px 14px;
+    font-weight:800; font-size:13px;
+    background: linear-gradient(135deg, var(--brand), var(--brand2));
+    color:white;
+    box-shadow: 0 14px 26px rgba(37,99,235,.18);
+    border:1px solid rgba(37,99,235,.22);
+  }
+  .btn:disabled{
+    opacity:.55; cursor:not-allowed; filter:saturate(.7);
+  }
+  .btn.secondary{
+    background:#ffffff;
+    color:var(--ink);
+    border:1px solid rgba(203,213,225,.95);
+    box-shadow: 0 10px 20px rgba(2,6,23,.08);
+  }
+  .btn.ghost{
+    background: transparent;
+    color: var(--ink);
+    border:1px dashed rgba(148,163,184,.95);
+    box-shadow:none;
+  }
+  main{flex:1}
+  .wrap{max-width:1180px; margin:0 auto; padding:18px 16px 38px}
+  .grid{
+    display:grid;
+    grid-template-columns: 360px 1fr;
+    gap:16px;
+    align-items:start;
+  }
+  @media (max-width: 980px){
+    .grid{grid-template-columns: 1fr}
+    .brand{min-width:auto}
+  }
+  .panel{
+    background: rgba(255,255,255,.92);
+    border:1px solid rgba(203,213,225,.78);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+  .panelHead{
+    padding:14px 14px 12px;
+    background: linear-gradient(180deg, rgba(238,246,255,.95), rgba(255,255,255,.92));
+    border-bottom:1px solid rgba(203,213,225,.70);
+  }
+  .panelHead h2{margin:0; font-size:14px; letter-spacing:.2px}
+  .panelHead p{margin:6px 0 0; color:var(--muted); font-size:12.8px; line-height:1.35}
+  .panelBody{padding:14px}
+  .callout{
+    padding:12px; border-radius:14px;
+    border:1px solid rgba(37,99,235,.18);
+    background: rgba(37,99,235,.06);
+    color: var(--ink);
+    font-size:13px; line-height:1.35;
+  }
+  .kpis{
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap:10px; margin-top:12px;
+  }
+  .kpi{
+    border:1px solid rgba(203,213,225,.85);
+    border-radius:14px;
+    padding:12px;
+    background: rgba(255,255,255,.92);
+  }
+  .kpi .lab{font-size:12px; color:var(--muted)}
+  .kpi .val{margin-top:6px; font-size:16px; font-weight:900}
+  .kpi .tiny{margin-top:4px; font-size:12px; color:var(--muted)}
+  .field{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+  label{font-weight:800; font-size:13px}
+  input[type="text"]{
+    padding:12px 12px; border-radius:14px;
+    border:1px solid rgba(203,213,225,.95);
+    font-size:14px;
+    outline:none;
+    background:#fff;
+  }
+  input[type="text"]:focus{box-shadow:0 0 0 4px rgba(37,99,235,.14); border-color: rgba(37,99,235,.45)}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .hint{font-size:12.5px; color:var(--muted); line-height:1.35}
+  .deck{
+    display:grid; grid-template-columns: repeat(10, 1fr);
+    gap:8px; margin-top:14px;
+  }
+  @media (max-width: 560px){ .deck{grid-template-columns: repeat(8, 1fr);} }
+  .cardMini{
+    aspect-ratio: 3/4;
+    border-radius:14px;
+    border:1px solid rgba(203,213,225,.9);
+    background:
+      radial-gradient(120px 90px at 25% 20%, rgba(37,99,235,.18), transparent 58%),
+      radial-gradient(110px 80px at 75% 85%, rgba(6,182,212,.18), transparent 58%),
+      #fff;
+    box-shadow: 0 10px 18px rgba(2,6,23,.06);
+    position:relative;
+    overflow:hidden;
+  }
+  .cardMini[data-state="done"]{
+    background:
+      linear-gradient(135deg, rgba(22,163,74,.14), rgba(6,182,212,.10)),
+      #fff;
+    border-color: rgba(22,163,74,.25);
+  }
+  .cardMini[data-state="bad"]{
+    background:
+      linear-gradient(135deg, rgba(220,38,38,.12), rgba(245,158,11,.10)),
+      #fff;
+    border-color: rgba(220,38,38,.22);
+  }
+  .cardMini .idx{
+    position:absolute; top:8px; left:8px;
+    font-weight:900; font-size:12px;
+    color:rgba(15,23,42,.85);
+    background: rgba(255,255,255,.8);
+    border:1px solid rgba(203,213,225,.8);
+    padding:3px 7px; border-radius:999px;
+  }
+  .cardMini .suit{
+    position:absolute; bottom:8px; right:8px;
+    font-size:14px;
+    opacity:.9;
+  }
+  .stage{
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .qTop{
+    display:flex; gap:12px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
+  }
+  .badge{
+    display:inline-flex; gap:8px; align-items:center;
+    padding:8px 12px; border-radius:999px;
+    border:1px solid rgba(203,213,225,.9);
+    background: rgba(255,255,255,.92);
+    color:var(--muted);
+    font-size:12.5px;
+  }
+  .badge strong{color:var(--ink)}
+  .question{
+    padding:14px;
+    border-radius: var(--radius);
+    border:1px solid rgba(203,213,225,.78);
+    background: rgba(255,255,255,.92);
+    box-shadow: var(--shadow);
+  }
+  .question h3{margin:0; font-size:16px}
+  .question .stem{margin-top:10px; color:var(--ink); font-size:13.5px; line-height:1.45}
+  .opts{display:grid; gap:10px; margin-top:12px}
+  .opt{
+    text-align:left;
+    width:100%;
+    padding:12px 12px;
+    border-radius: 14px;
+    border:1px solid rgba(203,213,225,.95);
+    background:#fff;
+    cursor:pointer;
+    font-weight:800;
+    color: var(--ink);
+    transition: transform .06s ease, box-shadow .08s ease, border-color .08s ease;
+  }
+  .opt:hover{transform: translateY(-1px); box-shadow: 0 10px 20px rgba(2,6,23,.08)}
+  .opt:focus{outline:none; box-shadow:0 0 0 4px rgba(37,99,235,.14); border-color: rgba(37,99,235,.45)}
+  .opt[data-chosen="true"]{border-color: rgba(37,99,235,.55); background: rgba(37,99,235,.04)}
+  .opt.ok{border-color: rgba(22,163,74,.50); background: rgba(22,163,74,.06)}
+  .opt.bad{border-color: rgba(220,38,38,.45); background: rgba(220,38,38,.05)}
+  .graphBox{
+    margin-top:12px;
+    border-radius:16px;
+    border:1px solid rgba(203,213,225,.9);
+    background: linear-gradient(180deg, rgba(238,246,255,.85), rgba(255,255,255,.92));
+    overflow:hidden;
+  }
+  .graphBox .ghead{
+    padding:10px 12px;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    border-bottom:1px solid rgba(203,213,225,.75);
+    color:var(--muted);
+    font-size:12.5px;
+  }
+  canvas{display:block; width:100%; height:240px}
+  .feedback{
+    padding:12px;
+    border-radius:16px;
+    border:1px solid rgba(203,213,225,.9);
+    background: rgba(241,245,249,.65);
+    color: var(--ink);
+    line-height:1.42;
+    font-size:13px;
+  }
+  .feedback.ok{border-color: rgba(22,163,74,.35); background: rgba(22,163,74,.05)}
+  .feedback.bad{border-color: rgba(220,38,38,.28); background: rgba(220,38,38,.04)}
+  .split{
+    display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+  }
+  @media (max-width: 760px){ .split{grid-template-columns:1fr} }
+  .match{
+    display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px;
+  }
+  .pill{
+    border:1px solid rgba(203,213,225,.9);
+    border-radius:14px;
+    padding:10px 10px;
+    background:#fff;
+    font-weight:800;
+    cursor:pointer;
+    user-select:none;
+  }
+  .pill.sel{border-color: rgba(37,99,235,.55); background: rgba(37,99,235,.05)}
+  .pill.done{border-color: rgba(22,163,74,.45); background: rgba(22,163,74,.06); cursor:default}
+  .pill.bad{border-color: rgba(220,38,38,.40); background: rgba(220,38,38,.05)}
+  .matchGrid{display:grid; gap:10px}
+  .muted{color:var(--muted)}
+  .footerBar{
+    margin-top:10px;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  }
+  .progress{
+    height:10px; border-radius:999px;
+    background: rgba(203,213,225,.65);
+    overflow:hidden;
+    border:1px solid rgba(203,213,225,.95);
+    width: 240px;
+  }
+  .progress > div{
+    height:100%;
+    width:0%;
+    background: linear-gradient(90deg, var(--brand), var(--brand2));
+  }
+  .toastWrap{position:fixed; top:84px; left:50%; transform:translateX(-50%); z-index:60; width:min(640px, calc(100% - 22px)); pointer-events:none;}
+  .toast{
+    pointer-events:auto;
+    background: rgba(255,255,255,.96);
+    border:1px solid rgba(203,213,225,.9);
+    border-radius:16px;
+    box-shadow: 0 18px 36px rgba(2,6,23,.16);
+    padding:12px 12px;
+    display:flex; gap:12px; align-items:flex-start; justify-content:space-between;
+    margin-top:10px;
+  }
+  .toast h4{margin:0; font-size:13.5px}
+  .toast p{margin:4px 0 0; font-size:12.8px; color:var(--muted); line-height:1.35}
+  .toast button{pointer-events:auto}
+  .sr{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;}
+  .authBottom{
+    position:fixed;
+    right:12px;
+    bottom:12px;
+    font-size:11px;
+    color:#64748b;
+    opacity:.85;
+  }
+
+  /* Vistas (inicio vs juego) */
+  body[data-view="auth"] .grid{ grid-template-columns: 1fr; }
+  body[data-view="auth"] #stage{ display:none; }
+  body[data-view="auth"] .leftPanel{ max-width: 980px; margin: 0 auto; }
+  body[data-view="game"] .authOnly{ display:none !important; }
+  body[data-view="auth"] .gameOnly{ display:none !important; }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="topbar">
+      <div class="brand" aria-label="EcoIntegral">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2c4.4 2.6 7.5 6.7 8 11.6-.8 4.5-4.5 8-10 8.4-5.2-.4-8.7-3.8-9.7-8.4.6-5 3.8-9.2 8.7-11.6Z" stroke="rgba(37,99,235,.95)" stroke-width="1.6"/>
+            <path d="M8.2 14.2c2.7-.2 4.6-1.6 6-4.1 1.2-2.1 2.7-3.4 4.6-3.7-.2 3.7-1.3 6.6-3.5 8.9-2.2 2.2-4.9 3.3-8.2 3.4-2.7-.2-4.7-1.5-5.9-3.7 2.3.1 4-.2 7-.8Z" fill="rgba(6,182,212,.32)"/>
+          </svg>
+        </div>
+        <div>
+          <h1>EcoIntegral</h1>
+          <div class="sub">Examen lúdico de Cálculo Integral aplicado a Ingeniería Ambiental 🧮🌱</div>
+        </div>
+      </div>
+
+      <div class="chips" aria-label="Estado del examen">
+        <div class="chip" title="Nombre del estudiante">
+          <span aria-hidden="true">👤</span>
+          <span id="chipName"><strong>Sin registrar</strong></span>
+        </div>
+        <div class="chip" title="Puntaje actual">
+          <span aria-hidden="true">🎯</span>
+          <span><strong id="chipScore">0</strong> / 50</span>
+        </div>
+        <div class="chip" title="Progreso">
+          <span aria-hidden="true">🧭</span>
+          <span><strong id="chipProg">0</strong> / 50</span>
+        </div>
+        <button class="btn secondary" id="btnReset" type="button" title="Reiniciar examen">Reiniciar ↺</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toastWrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <main>
+    <div class="wrap">
+      <div class="grid">
+        <!-- Left -->
+        <section class="panel" id="leftPanel">
+          <div class="panelHead">
+            <h2 id="leftTitle">Registro del estudiante 🎓</h2>
+            <p id="leftDesc">Este examen contiene <b>50 preguntas (50 puntos)</b> en formato de <b>juego de cartas</b>. Incluye gráficas 📈, interpretación de contextos ambientales 🌊☀️🌫️ y conceptos clave del Cálculo Integral.</p>
+          </div>
+          <div class="panelBody" id="leftBody" style="position:relative;">
+            <div class="callout">
+              <b>Regla del juego:</b> cada carta es 1 pregunta (1 punto). Responde y recibe retroalimentación inmediata. Al final podrás imprimir tu evidencia (HTML imprimible) 🧾.
+            </div>
+
+            <div class="callout gameOnly">
+              <b>Sesión en curso:</b> <span id="gameStudentName">—</span><br>
+              🧾 La retroalimentación detallada (correcta/incorrecta + explicación) se mostrará <b>solo</b> al finalizar las 50 cartas.
+            </div>
+
+            <div class="field authOnly">
+              <label for="studentName">Ingresa tu nombre completo</label>
+              <input id="studentName" type="text" inputmode="text" autocomplete="name" placeholder="Ej.: María Fernanda Pérez Gómez">
+              <div class="row">
+                <button class="btn" id="btnStart" type="button">Iniciar examen ✅</button>
+                <button class="btn ghost" id="btnDemo" type="button" title="Cargar ejemplo de nombre" hidden aria-hidden="true">Usar ejemplo ✨</button>
+              </div>
+              <div class="hint">🔒 No se envía a ningún servidor: todo queda guardado en tu navegador (localStorage).</div>
+            </div>
+
+            <div class="kpis" aria-label="Resumen">
+              <div class="kpi">
+                <div class="lab">🃏 Cartas (preguntas)</div>
+                <div class="val">50</div>
+                <div class="tiny">1 punto cada una</div>
+              </div>
+              <div class="kpi">
+                <div class="lab">📊 Enfoque</div>
+                <div class="val">Conceptos + gráficas</div>
+                <div class="tiny">interpretación y unidades</div>
+              </div>
+              <div class="kpi">
+                <div class="lab">🧠 Dificultad</div>
+                <div class="val">Básico–Intermedio</div>
+                <div class="tiny">alineado a Cálculo Integral</div>
+              </div>
+              <div class="kpi">
+                <div class="lab">✅ Evidencia</div>
+                <div class="val">Imprimible</div>
+                <div class="tiny">HTML → Imprimir (PDF)</div>
+              </div>
+            </div>
+
+            <div class="authBottom authOnly">Autoría: Aslin Gonzalo Botello Plata</div>
+          </div>
+        </section>
+
+        <!-- Right -->
+        <section class="stage" id="stage">
+          <div class="qTop">
+            <div class="badge">
+              <span aria-hidden="true">🃏</span>
+              <span><strong>Modo:</strong> Juego de cartas</span>
+            </div>
+            <div class="badge">
+              <span aria-hidden="true">♣♦♥♠</span>
+              <span><strong>Palos:</strong> Conceptos, Técnicas, Aplicaciones, Gráficas</span>
+            </div>
+            <div class="badge">
+              <span class="dot" aria-hidden="true"></span>
+              <span><strong>Offline</strong> OK</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelHead">
+              <h2>Mazo de 50 cartas 🂠</h2>
+              <p>El mazo se baraja al iniciar. Cada carta representa un concepto o aplicación de cálculo integral.</p>
+            </div>
+            <div class="panelBody">
+              <div class="row" style="justify-content:space-between;">
+                <div class="progress" aria-label="Progreso del examen"><div id="progBar"></div></div>
+                <div class="row">
+                  <button class="btn" id="btnNext" type="button" disabled>Siguiente carta ▶</button>
+                </div>
+              </div>
+              <div class="deck" id="deck" aria-label="Cartas"></div>
+            </div>
+          </div>
+
+          <div class="question" id="qCard" aria-live="polite">
+            <h3>🎴 Esperando inicio…</h3>
+            <div class="stem muted">Registra tu nombre para habilitar el examen.</div>
+          </div>
+
+          <div class="feedback" id="feedback" style="display:none"></div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "ecointegral_exam_integral_v1";
+
+const SUITS = {
+  concept: {sym:"♣", name:"Conceptos", color:"#2563eb"},
+  technique:{sym:"♦", name:"Técnicas", color:"#0ea5e9"},
+  application:{sym:"♥", name:"Aplicaciones", color:"#16a34a"},
+  graph:{sym:"♠", name:"Gráficas", color:"#f59e0b"}
+};
+
+const $ = (sel, root=document)=>root.querySelector(sel);
+const $$ = (sel, root=document)=>Array.from(root.querySelectorAll(sel));
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function round(n, d=2){ const p = Math.pow(10,d); return Math.round((n + Number.EPSILON)*p)/p; }
+function safeName(s){ return String(s||"").trim().replaceAll(/\\s+/g," ").slice(0,90); }
+function escapeHtml(s){ return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
+
+function toast(title, msg){
+  const wrap = $("#toastWrap");
+  const el = document.createElement("div");
+  el.className="toast";
+  el.innerHTML = `
+    <div>
+      <h4>${escapeHtml(title)}</h4>
+      <p>${escapeHtml(msg)}</p>
+    </div>
+    <button class="btn secondary" type="button" aria-label="Cerrar notificación">✕</button>
+  `;
+  el.querySelector("button").addEventListener("click", ()=>el.remove());
+  wrap.appendChild(el);
+  setTimeout(()=>{ if(el.isConnected) el.remove(); }, 4500);
+}
+
+// ==== Banco de preguntas (50) ====
+const QUESTIONS = [
+  {id:"Q01", suit:"concept", type:"mcq", stem:"🧩 ¿Qué representa geométricamente la integral definida ∫_a^b f(x) dx (en general)?",
+    options:["La pendiente instantánea de f en x=b","El área con signo entre la curva y el eje x en [a,b]","El valor máximo de f en [a,b]","La longitud de la curva en [a,b]"],
+    answer:1, explain:"La integral definida representa el área con signo (positiva arriba del eje x, negativa abajo)."},
+  {id:"Q02", suit:"concept", type:"mcq", stem:"📌 Si f(x) ≥ 0 en [a,b], entonces ∫_a^b f(x) dx es:",
+    options:["Negativa","Igual a 0 siempre","No se puede saber","No negativa (≥0)"],
+    answer:3, explain:"Si f(x) es no negativa, el área acumulada no puede ser negativa."},
+  {id:"Q03", suit:"concept", type:"mcq", stem:"🔁 Propiedad: ∫_a^b f(x) dx =",
+    options:["∫_b^a f(x) dx","-∫_b^a f(x) dx","∫_a^b f(b) dx","∫_0^b f(x) dx - ∫_0^a f(x) dx solo si f es constante"],
+    answer:1, explain:"Cambiar los límites invierte el signo: ∫_a^b f = -∫_b^a f."},
+  {id:"Q04", suit:"concept", type:"mcq", stem:"🧠 ¿Cuál es una interpretación correcta del Teorema Fundamental del Cálculo (TFC) en su forma 1?",
+    options:["Derivar siempre produce un área","Si A(x)=∫_a^x f(t)dt entonces A'(x)=f(x)","La integral indefinida es única","Toda función tiene antiderivada elemental"],
+    answer:1, explain:"El TFC(1) conecta acumulación y tasa: la derivada del acumulado es la tasa f(x)."},
+  {id:"Q05", suit:"concept", type:"mcq", stem:"🧪 Si F'(x)=f(x), entonces ∫_a^b f(x) dx =",
+    options:["F(b)+F(a)","F(b)-F(a)","f(b)-f(a)","F(a)-F(b)"],
+    answer:1, explain:"TFC(2): integral definida = F(b)-F(a)."},
+  {id:"Q06", suit:"concept", type:"mcq", stem:"➕ Linealidad: ∫_a^b [2f(x) - 3g(x)] dx es igual a:",
+    options:["2∫_a^b f(x) dx - 3∫_a^b g(x) dx","∫_a^b f(x) dx - ∫_a^b g(x) dx","(2-3)∫_a^b [f(x)+g(x)]dx","No se puede separar"],
+    answer:0, explain:"La integral es lineal: factores y suma/resta se distribuyen."},
+  {id:"Q07", suit:"concept", type:"mcq", stem:"📏 ¿Qué ocurre con la unidad de ∫ r(t) dt si r(t) está en (m³/s) y t en s?",
+    options:["m³/s","m³","s/m³","m³·s"],
+    answer:1, explain:"Integrar tasa (m³/s) en tiempo (s) produce cantidad (m³)."},
+  {id:"Q08", suit:"concept", type:"mcq", stem:"🧊 Si f es impar, entonces ∫_-a^a f(x) dx =",
+    options:["2∫_0^a f(x) dx","0","∫_0^a f(x) dx","Depende de a"],
+    answer:1, explain:"Para funciones impares en intervalo simétrico, el área con signo se cancela."},
+  {id:"Q09", suit:"concept", type:"mcq", stem:"🪞 Si f es par, entonces ∫_-a^a f(x) dx =",
+    options:["0","-2∫_0^a f(x) dx","2∫_0^a f(x) dx","∫_0^a f(x) dx"],
+    answer:2, explain:"Para funciones pares, la integral simétrica duplica el área de [0,a]."},
+  {id:"Q10", suit:"concept", type:"mcq", stem:"⛳ Si ∫_a^b f(x) dx = 0, ¿qué puedes afirmar con seguridad?",
+    options:["f(x)=0 para todo x","El área positiva y negativa se cancelan en [a,b]","f(x) siempre es negativa","f(x) siempre es positiva"],
+    answer:1, explain:"Una integral cero puede ocurrir por cancelación de áreas con signo, sin que f sea cero."},
+  {id:"Q11", suit:"concept", type:"mcq", stem:"🧠 La integral indefinida ∫ f(x) dx representa:",
+    options:["Un número","Una familia de antiderivadas F(x)+C","El área exacta entre 0 y x únicamente","La derivada de f"],
+    answer:1, explain:"La integral indefinida es el conjunto de antiderivadas, difieren por una constante."},
+  {id:"Q12", suit:"concept", type:"mcq", stem:"🔍 ¿Cuál condición garantiza que ∫_a^b f(x) dx existe como integral de Riemann?",
+    options:["f es continua en [a,b]","f es no negativa","f es creciente","f es derivable"],
+    answer:0, explain:"Continuidad en [a,b] es suficiente para integrabilidad de Riemann."},
+
+  {id:"Q13", suit:"technique", type:"mcq", stem:"🧷 ¿Cuál es la antiderivada de f(x)=3x^2?",
+    options:["x^3 + C","3x^3 + C","(3/2)x^2 + C","6x + C"],
+    answer:0, explain:"∫3x² dx = 3·(x³/3)=x³ + C."},
+  {id:"Q14", suit:"technique", type:"mcq", stem:"🌀 ∫ cos(x) dx es:",
+    options:["cos(x)+C","-cos(x)+C","sin(x)+C","-sin(x)+C"],
+    answer:2, explain:"La derivada de sin(x) es cos(x)."},
+  {id:"Q15", suit:"technique", type:"mcq", stem:"⚙️ Sustitución: Para ∫ 2x·(x^2+1)^5 dx, una sustitución adecuada es:",
+    options:["u=2x","u=x^2+1","u=(x^2+1)^5","u=x^2"],
+    answer:1, explain:"Si u=x²+1, entonces du=2x dx y se simplifica la integral."},
+  {id:"Q16", suit:"technique", type:"mcq", stem:"🧯 ∫ e^{2x} dx =",
+    options:["e^{2x}+C","2e^{2x}+C","(1/2)e^{2x}+C","e^{x^2}+C"],
+    answer:2, explain:"Regla: ∫ e^{ax} dx = (1/a)e^{ax}+C."},
+  {id:"Q17", suit:"technique", type:"mcq", stem:"📎 Integración por partes: ∫ x e^x dx es igual a:",
+    options:["x e^x - e^x + C","x e^x + e^x + C","e^x + C","x^2 e^x + C"],
+    answer:0, explain:"u=x, dv=e^x dx → du=dx, v=e^x. ∫x e^x dx = x e^x - e^x + C."},
+  {id:"Q18", suit:"technique", type:"mcq", stem:"🧮 ∫ (1/x) dx =",
+    options:["x + C","ln|x| + C","1/x + C","e^x + C"],
+    answer:1, explain:"La antiderivada de 1/x es ln|x| + C."},
+  {id:"Q19", suit:"technique", type:"mcq", stem:"🧊 ∫ 1/(1+x^2) dx =",
+    options:["arctan(x)+C","ln|x|+C","arcsin(x)+C","1/(1+x^2)+C"],
+    answer:0, explain:"Derivada de arctan(x) es 1/(1+x²)."},
+  {id:"Q20", suit:"technique", type:"mcq", stem:"🧱 ∫ 0 dx =",
+    options:["0","C","x","No existe"],
+    answer:1, explain:"La integral indefinida de 0 es una constante C."},
+  {id:"Q21", suit:"technique", type:"mcq", stem:"🪓 ∫ (x^3 - 4x) dx =",
+    options:["(1/4)x^4 - 2x^2 + C","x^4 - 4x^2 + C","(1/4)x^4 - 4x^2 + C","x^4 - 2x^2 + C"],
+    answer:0, explain:"Integra término a término: ∫x³ dx = x⁴/4 y ∫-4x dx = -2x²."},
+  {id:"Q22", suit:"technique", type:"mcq", stem:"📌 Si F es una antiderivada de f, entonces F + 7 también es antiderivada de f porque:",
+    options:["La derivada de una constante es 0","La integral definida no cambia","La integral indefinida no existe","La derivada de 7 es 7"],
+    answer:0, explain:"(F+7)' = F' + 0 = f."},
+  {id:"Q23", suit:"technique", type:"mcq", stem:"🧯 Integral impropia: ∫_1^∞ 1/x^2 dx",
+    options:["Diverge","Converge","Es negativa","No se puede evaluar"],
+    answer:1, explain:"∫_1^∞ x^{-2} dx converge (p=2>1)."},
+  {id:"Q24", suit:"technique", type:"mcq", stem:"🧯 Integral impropia: ∫_1^∞ 1/x dx",
+    options:["Converge","Diverge","Es 1","Es 0"],
+    answer:1, explain:"La integral de 1/x diverge (armónica, p=1)."},
+  {id:"Q25", suit:"technique", type:"mcq", stem:"🧠 La regla del trapecio compuesto aproxima ∫_a^b f(x) dx usando:",
+    options:["Rectángulos de altura máxima","Rectángulos de altura mínima","Trapezoides entre puntos consecutivos","Solo parábolas"],
+    answer:2, explain:"El trapecio usa segmentos lineales entre puntos para formar trapezoides."},
+
+  {id:"Q26", suit:"application", type:"mcq", stem:"🌊 Si Q(t) es caudal (m³/s), entonces V=∫_a^b Q(t) dt representa:",
+    options:["Velocidad del agua","Volumen transportado","Área de la sección del río","Presión del agua"],
+    answer:1, explain:"Integrar caudal en el tiempo da volumen acumulado."},
+  {id:"Q27", suit:"application", type:"mcq", stem:"🧪 Si C(t) es concentración (kg/m³) y Q(t) caudal (m³/s), entonces L(t)=C(t)Q(t) tiene unidad:",
+    options:["kg","kg/s","m³/s","kg·m³/s"],
+    answer:1, explain:"(kg/m³)*(m³/s)=kg/s, una tasa de masa."},
+  {id:"Q28", suit:"application", type:"mcq", stem:"🧪 La masa total transportada es M=∫_a^b L(t) dt. Su unidad es:",
+    options:["kg/s","kg","m³","kg/m³"],
+    answer:1, explain:"Integrar kg/s en s produce kg."},
+  {id:"Q29", suit:"application", type:"mcq", stem:"☀️ Irradiancia G(t) en W/m². La energía por área en Wh/m² se obtiene como:",
+    options:["∫ G(t) dt con t en horas","∫ G(t) dt con t en segundos (sin convertir)","G(t)/t","G(t)·t con t en días siempre"],
+    answer:0, explain:"W·h/m² se obtiene integrando en horas (o convertir segundos→horas)."},
+  {id:"Q30", suit:"application", type:"mcq", stem:"🌫️ Deposición D(t) en g/m²·día. La masa depositada en g/m² en [a,b] se obtiene con:",
+    options:["∫ D(t) dt con t en días","∫ D(t) dt con t en horas sin conversión","D(b)-D(a)","D(a)+D(b)"],
+    answer:0, explain:"Integrar g/m²·día respecto a días da g/m²."},
+  {id:"Q31", suit:"application", type:"mcq", stem:"🧱 En aplicaciones, una verificación rápida de una integral de tasa es:",
+    options:["Promedio aproximado de la tasa × duración","Multiplicar mínimos por máximos","Restar los puntos extremos","Sumar derivadas"],
+    answer:0, explain:"El orden de magnitud se puede estimar con tasa promedio por el intervalo."},
+  {id:"Q32", suit:"application", type:"mcq", stem:"🛠️ Trabajo: si F(x) es fuerza (N) y x en m, entonces W=∫ F(x) dx tiene unidad:",
+    options:["N","N/m","J (N·m)","W"],
+    answer:2, explain:"El trabajo se mide en Joules: N·m."},
+  {id:"Q33", suit:"application", type:"mcq", stem:"📈 Si una gráfica de r(t) está siempre por encima del eje t, el acumulado A(t)=∫ r es:",
+    options:["Siempre decreciente","Siempre no decreciente","Siempre negativo","Oscila necesariamente"],
+    answer:1, explain:"Si r(t)≥0, el acumulado aumenta o se mantiene."},
+  {id:"Q34", suit:"application", type:"mcq", stem:"🧠 ¿Cuál supuesto es más razonable al integrar datos de sensores discretos?",
+    options:["La señal varía de manera suave entre puntos cercanos","Los datos son exactos y sin ruido","La tasa es constante todo el día","No se requiere calibración"],
+    answer:0, explain:"Para interpolación e integración numérica suele asumirse variación suave entre mediciones cercanas."},
+  {id:"Q35", suit:"application", type:"mcq", stem:"📏 Si integras L(t) en kg/s durante 2 horas, para obtener kg debes:",
+    options:["Multiplicar por 2 sin convertir","Convertir 2 horas a segundos o integrar con t en horas pero usando kg/h","Dividir por 2","Restar 2"],
+    answer:1, explain:"Unidades consistentes: kg/s exige tiempo en s, o convertir la tasa."},
+  {id:"Q36", suit:"application", type:"mcq", stem:"🧾 Si el valor calculado es 100× mayor que el estimado (promedio×duración), lo más probable es:",
+    options:["Que la integral no sirve","Error de unidades/intervalo","Que Simpson siempre falla","Que el sensor no existe"],
+    answer:1, explain:"Diferencias grandes suelen indicar conversión o límites incorrectos."},
+  {id:"Q37", suit:"application", type:"mcq", stem:"🌱 En un contexto ambiental, ¿qué significa “área bajo la curva” de una tasa de deposición vs tiempo?",
+    options:["Altura del árbol","Masa acumulada por área","Velocidad del viento","Temperatura máxima"],
+    answer:1, explain:"Deposición es tasa; integrar produce masa acumulada por unidad de área."},
+  {id:"Q38", suit:"application", type:"mcq", stem:"🧪 En carga contaminante, si C está en mg/L, antes de multiplicar por Q en m³/s conviene convertir C a:",
+    options:["kg/m³","kg/L","mg/m³","m³/kg"],
+    answer:0, explain:"mg/L → kg/m³ permite multiplicar con m³/s para obtener kg/s."},
+
+  {id:"Q39", suit:"graph", type:"graph", stem:"📈 Observa la gráfica. Si f(x) está mayormente sobre el eje x en [a,b], entonces ∫_a^b f(x) dx será:",
+    graph:{fn:"sin1", xmin:0, xmax:3.1416, a:0, b:3.1416, yLabel:"f(x)"},
+    options:["Negativa","Cercana a 0 pero negativa","Positiva","No se puede saber"],
+    answer:2, explain:"Si la función está sobre el eje x, el área con signo tiende a ser positiva."},
+  {id:"Q40", suit:"graph", type:"graph", stem:"📉 En la gráfica, f(x) es negativa en casi todo [a,b]. Entonces ∫_a^b f(x) dx tiende a ser:",
+    graph:{fn:"neg_bump", xmin:0, xmax:6, a:1, b:5, yLabel:"f(x)"},
+    options:["Positiva","Negativa","Igual a 1","Indefinida"],
+    answer:1, explain:"Área con signo: por debajo del eje x se acumula negativo."},
+  {id:"Q41", suit:"graph", type:"graph", stem:"🧠 La figura muestra una función creciente. Si aumentas el intervalo (b-a), el valor de ∫_a^b f(x) dx tiende a:",
+    graph:{fn:"linear", xmin:0, xmax:6, a:1, b:4, yLabel:"f(x)"},
+    options:["Disminuir siempre","Aumentar (si f≥0)","Volverse negativo","No cambia"],
+    answer:1, explain:"Ampliar el intervalo agrega área; si f≥0, el integral aumenta."},
+  {id:"Q42", suit:"graph", type:"graph", stem:"🧮 En la gráfica, la función cambia de signo. La integral definida puede ser pequeña porque:",
+    graph:{fn:"cross", xmin:-3, xmax:3, a:-2.5, b:2.5, yLabel:"f(x)"},
+    options:["Las áreas positiva y negativa se cancelan","La función no es continua","La integral indefinida no existe","Simpson siempre da cero"],
+    answer:0, explain:"Regiones positivas y negativas pueden cancelarse en el área con signo."},
+  {id:"Q43", suit:"graph", type:"graph", stem:"🧱 Si usas trapecios con pocos subintervalos en una función muy curva, el error puede ser alto porque:",
+    graph:{fn:"curvy", xmin:0, xmax:4, a:0, b:4, yLabel:"f(x)"},
+    options:["El trapecio asume linealidad entre puntos","El trapecio requiere derivadas","Las integrales no se aproximan","La función debe ser negativa"],
+    answer:0, explain:"El trapecio aproxima con segmentos; alta curvatura aumenta el error."},
+  {id:"Q44", suit:"graph", type:"graph", stem:"☀️ La gráfica representa irradiancia G(t) con nubes (caídas bruscas). ¿Qué representa el área bajo G(t) en el día?",
+    graph:{fn:"cloudy", xmin:0, xmax:12, a:0, b:12, yLabel:"G(t)"},
+    options:["Temperatura","Energía por área (si el tiempo está en horas)","Velocidad del viento","Caudal del río"],
+    answer:1, explain:"Irradiancia (W/m²) integrada en horas da Wh/m² (energía por área)."},
+  {id:"Q45", suit:"graph", type:"graph", stem:"🌊 La gráfica muestra caudal Q(t). ¿Qué representa el área bajo la curva entre a y b?",
+    graph:{fn:"flow_pulse", xmin:0, xmax:6, a:1, b:5, yLabel:"Q(t)"},
+    options:["Volumen acumulado","Concentración","Carga instantánea","Pendiente de Q"],
+    answer:0, explain:"Caudal integrado en el tiempo es volumen."},
+  {id:"Q46", suit:"graph", type:"graph", stem:"🧪 Si multiplicas concentración C(t) por caudal Q(t), la curva resultante L(t) representa:",
+    graph:{fn:"load_like", xmin:0, xmax:6, a:0, b:6, yLabel:"L(t)"},
+    options:["Masa total ya acumulada","Tasa de masa (carga)","Área total del río","pH del agua"],
+    answer:1, explain:"L(t)=C(t)Q(t) es una tasa de masa (ej. kg/s)."},
+  {id:"Q47", suit:"graph", type:"graph", stem:"🧠 Si A(t)=∫_0^t r(τ)dτ, entonces la pendiente de A(t) en un instante t es:",
+    graph:{fn:"accum_hint", xmin:0, xmax:6, a:0, b:6, yLabel:"r(t)"},
+    options:["A(t)","r(t)","∫ r","0"],
+    answer:1, explain:"Por TFC, A'(t)=r(t): la pendiente del acumulado es la tasa."},
+
+  {id:"Q48", suit:"concept", type:"match", stem:"🧩 Empareja (concepto ↔ significado). Para ganar el punto, acierta todas las parejas.",
+    pairs:[
+      ["Tasa r(t)","Cantidad por tiempo (ej. m³/s)"],
+      ["Acumulado A(t)","Cantidad total (ej. m³)"],
+      ["Área con signo","Integral definida (positiva/negativa)"],
+      ["TFC","Conecta acumulación y derivada"]
+    ],
+    explain:"La tasa describe cambio; el acumulado integra. TFC: A'(t)=r(t)."},
+  {id:"Q49", suit:"technique", type:"match", stem:"🧩 Empareja (método ↔ idea).",
+    pairs:[
+      ["Trapecio","Aproxima con segmentos lineales"],
+      ["Simpson","Aproxima con parábolas (grado 2)"],
+      ["Sustitución","Cambia variable para simplificar"],
+      ["Por partes","u·v - ∫v du"]
+    ],
+    explain:"Cada técnica se elige según el integrando o los datos."},
+  {id:"Q50", suit:"application", type:"match", stem:"🧩 Empareja (magnitud ↔ unidad típica).",
+    pairs:[
+      ["Caudal Q(t)","m³/s"],
+      ["Concentración C(t)","kg/m³"],
+      ["Carga L(t)=C·Q","kg/s"],
+      ["Energía por área","Wh/m²"]
+    ],
+    explain:"Revisar unidades evita errores de orden de magnitud."},
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+let st = {
+  student:{name:""},
+  deck:[],
+  idx:0,
+  answers:{},
+  score:0,
+  started:false,
+  finished:false,
+  createdAt: Date.now()
+};
+
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); }catch(_){ } }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const obj = JSON.parse(raw);
+    if(!obj || !Array.isArray(obj.deck)) return false;
+    st = obj;
+    return true;
+  }catch(_){ return false; }
+}
+function hardReset(){
+  try{ localStorage.removeItem(STORAGE_KEY);}catch(_){}
+  st = {student:{name:""}, deck:[], idx:0, answers:{}, score:0, started:false, finished:false, createdAt: Date.now()};
+  renderAll();
+  toast("Reiniciado", "El examen fue reiniciado. Puedes comenzar de nuevo.");
+}
+
+function suitSym(q){ return SUITS[q.suit]?.sym || "🃏"; }
+function suitName(q){ return SUITS[q.suit]?.name || "—"; }
+
+const elName = $("#studentName");
+const btnStart = $("#btnStart");
+const btnDemo = $("#btnDemo");
+const btnNext = $("#btnNext");
+const btnReset = $("#btnReset");
+const chipName = $("#chipName");
+const chipScore = $("#chipScore");
+const chipProg = $("#chipProg");
+const deckEl = $("#deck");
+const qCard = $("#qCard");
+const feedbackEl = $("#feedback");
+const progBar = $("#progBar");
+
+btnDemo.addEventListener("click", ()=>{ elName.value="María Fernanda Pérez Gómez"; elName.focus(); });
+btnReset.addEventListener("click", ()=>{ if(confirm("¿Reiniciar el examen? Esto borrará el progreso guardado.")) hardReset(); });
+
+btnStart.addEventListener("click", ()=>{
+  const name = safeName(elName.value);
+  if(name.length<4){ toast("Nombre requerido", "Escribe tu nombre completo para iniciar."); elName.focus(); return; }
+  if(!st.started){
+    st.started = true;
+    st.student.name = name;
+    st.deck = shuffle(QUESTIONS.map((q, i)=>i));
+    st.idx = 0;
+    st.answers = {};
+    st.score = 0;
+    st.finished = false;
+    save();
+  }else{
+    st.student.name = name;
+    save();
+  }
+  toast("¡Listo!", "Mazo barajado. Responde carta por carta 🃏");
+  renderAll();
+  showCurrentQuestion();
+});
+
+btnNext.addEventListener("click", ()=>{
+  if(!st.started || st.finished) return;
+  const q = currentQ();
+  if(!q) return;
+  if(!st.answers[q.id]){ toast("Falta respuesta", "Responde la carta actual para poder avanzar."); return; }
+  st.idx = clamp(st.idx+1, 0, st.deck.length);
+  if(st.idx >= st.deck.length){
+    st.finished = true;
+    save();
+    renderAll();
+    showResults();
+    return;
+  }
+  save();
+  renderAll();
+  showCurrentQuestion(true);
+});
+
+
+// Init
+load();
+renderAll();
+if(st.started){
+  elName.value = st.student.name || "";
+  const done = Object.keys(st.answers||{}).length;
+  if(st.finished || done>=50){
+    st.finished = true;
+    save();
+    renderAll();
+    showResults();
+  }else{
+    showCurrentQuestion(true);
+  }
+}
+
+// Render
+function renderAll(){
+  // Vista: inicio (auth) vs juego
+  document.body.dataset.view = st.started ? "game" : "auth";
+
+  chipName.innerHTML = st.student?.name ? `<strong>${escapeHtml(st.student.name)}</strong>` : "<strong>Sin registrar</strong>";
+  chipScore.textContent = String(st.score||0);
+  chipProg.textContent = String(Object.keys(st.answers||{}).length);
+  const done = Object.keys(st.answers||{}).length;
+  progBar.style.width = `${(done/50)*100}%`;
+
+  const gs = $("#gameStudentName");
+  if(gs) gs.textContent = st.student?.name ? st.student.name : "—";
+
+  btnNext.disabled = !st.started || st.finished;
+
+  renderDeck();
+
+  // En inicio no se permite avanzar
+  if(!st.started){
+    btnNext.disabled = true;
+  }
+}
+
+function renderDeck(){
+  deckEl.innerHTML = "";
+  for(let k=0;k<QUESTIONS.length;k++){
+    const q = QUESTIONS[st.deck?.[k] ?? k];
+    const stA = st.answers?.[q.id];
+    const card = document.createElement("div");
+    card.className="cardMini";
+
+    let state="todo";
+    if(stA){
+      // Antes de finalizar, no revelamos correcto/incorrecto (solo "respondida")
+      state = st.finished ? (stA.correct ? "done":"bad") : "done";
+    }
+    card.dataset.state = state;
+
+    card.innerHTML = `<div class="idx">${k+1}</div><div class="suit" aria-hidden="true">${suitSym(q)}</div>`;
+
+    if(!stA){
+      card.title = `${k+1}. ${suitName(q)} — Pendiente`;
+    }else if(!st.finished){
+      card.title = `${k+1}. ${suitName(q)} — Respondida`;
+    }else{
+      card.title = `${k+1}. ${suitName(q)} — ${stA.correct ? "Correcta ✅":"Incorrecta ❌"}`;
+    }
+
+    card.style.cursor = (st.started ? "pointer":"default");
+    card.addEventListener("click", ()=>{
+      if(!st.started) return;
+      const qHere = QUESTIONS[st.deck[k]];
+      const answered = !!st.answers[qHere.id];
+
+      // Secuencial: solo abre la actual o las ya respondidas
+      if(!answered && k !== st.idx){
+        toast("Secuencial", "Responde en orden. Solo puedes abrir cartas ya respondidas para revisar.");
+        return;
+      }
+
+      st.idx = k;
+      save();
+      renderAll();
+      showCurrentQuestion(true);
+    });
+
+    deckEl.appendChild(card);
+  }
+}
+
+function currentQ(){
+  if(!st.started) return null;
+  const idx = st.idx ?? 0;
+  if(idx<0 || idx>=st.deck.length) return null;
+  return QUESTIONS[st.deck[idx]];
+}
+
+function showCurrentQuestion(isReview){
+  const q = currentQ();
+  if(!q){
+    qCard.innerHTML = `<h3>🎴 Fin del mazo</h3><div class="stem muted">Has llegado al final.</div>`;
+    return;
+  }
+
+  // Limpia el bloque de retroalimentación
+  feedbackEl.style.display="none";
+  feedbackEl.className="feedback";
+  feedbackEl.innerHTML="";
+
+  const answered = st.answers[q.id];
+
+  const head = `
+    <div class="row" style="justify-content:space-between;">
+      <div class="badge"><span aria-hidden="true">${suitSym(q)}</span> <span><strong>${escapeHtml(suitName(q))}</strong></span></div>
+      <div class="badge"><span aria-hidden="true">#️⃣</span> <span><strong>${st.idx+1}</strong> / 50</span></div>
+    </div>
+  `;
+
+  let body = `<div class="stem">${escapeHtml(q.stem)}</div>`;
+
+  let graphBlock = "";
+  if(q.type==="graph"){
+    graphBlock = `
+      <div class="graphBox" role="group" aria-label="Gráfica">
+        <div class="ghead">
+          <span>📊 Gráfica de ${escapeHtml(q.graph?.yLabel || "f")} vs x</span>
+          <span class="muted">Intervalo: [${round(q.graph.a,2)}, ${round(q.graph.b,2)}]</span>
+        </div>
+        <canvas id="gCanvas" width="960" height="240"></canvas>
+      </div>
+    `;
+  }
+
+  if(q.type==="match"){
+    body += `
+      <div class="split" style="margin-top:12px;">
+        <div class="callout">
+          <b>Mini-juego:</b> selecciona un ítem de la izquierda y luego su pareja en la derecha. Repite hasta completar. ✅
+          <div class="hint" style="margin-top:6px;">Punto si aciertas <b>todas</b> las parejas. La retroalimentación detallada se muestra al final del examen.</div>
+        </div>
+        <div class="callout" style="border-color: rgba(245,158,11,.20); background: rgba(245,158,11,.06);">
+          💡 Consejo: revisa <b>unidades</b>, <b>definiciones</b> y el significado físico.
+        </div>
+      </div>
+      <div class="match" id="matchWrap">
+        <div class="matchGrid" id="matchLeft"></div>
+        <div class="matchGrid" id="matchRight"></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn" id="btnSubmitMatch" type="button" ${answered ? "disabled": ""}>Enviar respuesta ✅</button>
+        <span class="hint">Completa las parejas antes de enviar.</span>
+      </div>
+    `;
+  }else{
+    body += graphBlock;
+    body += `<div class="opts" id="opts"></div>`;
+  }
+
+  qCard.innerHTML = `${head}<h3 style="margin-top:10px;">Carta ${st.idx+1} ${suitSym(q)} </h3>${body}`;
+
+  if(q.type==="mcq" || q.type==="graph"){
+    const opts = $("#opts", qCard);
+    q.options.forEach((t, i)=>{
+      const b = document.createElement("button");
+      b.type="button";
+      b.className="opt";
+      b.textContent = `${String.fromCharCode(65+i)}) ${t}`;
+      b.addEventListener("click", ()=> chooseMCQ(q, i));
+      opts.appendChild(b);
+    });
+
+    if(answered){
+      // Marca selección; revela correcto/incorrecto solo cuando el examen finaliza
+      markAnsweredMCQ(q, answered.choice);
+      if(st.finished){
+        showFeedback(q, answered.correct, answered.choice, answered.details||null);
+      }
+    }
+  }
+
+  if(q.type==="graph"){ setTimeout(()=>drawGraph(q), 30); }
+  if(q.type==="match"){
+    setTimeout(()=>initMatch(q, answered), 30);
+    if(answered && st.finished){
+      showFeedback(q, answered.correct, null, answered.details||null);
+    }
+  }
+
+  // Secuencial: solo habilita avanzar cuando se responde la carta actual
+  if(!st.finished){
+    btnNext.disabled = !answered;
+  }
+}
+
+function chooseMCQ(q, choice){
+  if(st.finished) return;
+  if(st.answers[q.id]){ return; }
+
+  const correct = (choice === q.answer);
+  const details = {choiceLetter: String.fromCharCode(65+choice)};
+
+  st.answers[q.id] = {choice, correct, ts: Date.now(), details};
+  if(correct) st.score = (st.score||0) + 1;
+
+  save();
+  renderAll();
+
+  // Marca selección sin revelar acierto/error (hasta finalizar)
+  markAnsweredMCQ(q, choice);
+
+  const done = Object.keys(st.answers).length;
+  if(done >= 50){
+    st.finished = true;
+    save();
+    renderAll();
+    showResults();
+    btnNext.disabled = true;
+    return;
+  }
+
+  toast("Respuesta registrada ✅", "Puedes pasar a la siguiente carta ▶");
+  btnNext.disabled = false;
+}
+
+function markAnsweredMCQ(q, choice){
+  const opts = $$(".opt", qCard);
+  opts.forEach((b,i)=>{
+    b.disabled = true;
+    b.dataset.chosen = (i===choice) ? "true":"false";
+    b.classList.remove("ok","bad");
+  });
+
+  if(st.finished){
+    opts[q.answer]?.classList.add("ok");
+    if(choice !== q.answer) opts[choice]?.classList.add("bad");
+  }
+}
+
+function showFeedback(q, correct, choice, details){
+  // Retroalimentación evaluativa: solo al finalizar el examen
+  if(!st.finished) return;
+
+  feedbackEl.style.display="block";
+  feedbackEl.className = "feedback " + (correct ? "ok":"bad");
+
+  let msg = correct
+    ? `✅ <b>Correcto.</b> +1 punto.`
+    : `❌ <b>Incorrecto.</b> Respuesta correcta: <b>${String.fromCharCode(65+q.answer)}) ${escapeHtml(q.options[q.answer])}</b>.`;
+
+  if(q.explain){
+    msg += `<div style="margin-top:8px;" class="muted">${escapeHtml(q.explain)}</div>`;
+  }
+
+  feedbackEl.innerHTML = msg;
+}
+
+
+function initMatch(q, answered){
+  const leftEl = $("#matchLeft");
+  const rightEl = $("#matchRight");
+  const btn = $("#btnSubmitMatch");
+  if(!leftEl || !rightEl || !btn) return;
+
+  const left = q.pairs.map(p=>p[0]);
+  const right = answered?.details?.right || shuffle(q.pairs.map(p=>p[1]));
+  const correctMap = Object.fromEntries(q.pairs.map(p=>[p[0], p[1]]));
+
+  let selLeft = null;
+  const mapping = answered?.details?.mapping ? {...answered.details.mapping} : {};
+  const doneLeft = new Set(Object.keys(mapping));
+  const usedRight = new Set(Object.values(mapping));
+
+  function renderMatch(){
+    leftEl.innerHTML = "";
+    rightEl.innerHTML = "";
+
+    left.forEach((t)=>{
+      const div = document.createElement("div");
+      div.className = "pill" + (selLeft===t ? " sel":"") + (doneLeft.has(t) ? " done":"");
+      div.textContent = t;
+      div.tabIndex = 0;
+      div.addEventListener("click", ()=>{
+        if(answered || st.finished) return;
+        if(doneLeft.has(t)) return;
+        selLeft = (selLeft===t) ? null : t;
+        renderMatch();
+      });
+      div.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); div.click(); }});
+      leftEl.appendChild(div);
+    });
+
+    right.forEach((t)=>{
+      const div = document.createElement("div");
+      const already = usedRight.has(t);
+      div.className = "pill" + (already ? " done":"");
+      div.textContent = t;
+      div.tabIndex = 0;
+      div.addEventListener("click", ()=>{
+        if(answered || st.finished) return;
+        if(!selLeft) return;
+        if(already) return;
+
+        mapping[selLeft] = t;
+        doneLeft.add(selLeft);
+        usedRight.add(t);
+        selLeft = null;
+        renderMatch();
+        btn.disabled = (doneLeft.size !== left.length);
+      });
+      div.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); div.click(); }});
+      rightEl.appendChild(div);
+    });
+
+    btn.disabled = answered ? true : (doneLeft.size !== left.length);
+  }
+
+  // Evita múltiples listeners duplicados (por re-render)
+  btn.replaceWith(btn.cloneNode(true));
+  const btn2 = $("#btnSubmitMatch");
+  if(!btn2) return;
+
+  btn2.addEventListener("click", ()=>{
+    if(st.finished) return;
+    if(st.answers[q.id]) return;
+    if(doneLeft.size !== left.length){
+      toast("Faltan parejas", "Completa todas las parejas antes de enviar.");
+      return;
+    }
+
+    let good=0;
+    for(const k of left){
+      if(mapping[k] === correctMap[k]) good++;
+    }
+    const correct = (good === left.length);
+
+    st.answers[q.id] = {choice:null, correct, ts: Date.now(), details:{mapping, right, goodPairs:good}};
+    if(correct) st.score = (st.score||0) + 1;
+
+    save();
+    renderAll();
+
+    const done = Object.keys(st.answers).length;
+    if(done >= 50){
+      st.finished = true;
+      save();
+      renderAll();
+      showResults();
+      btnNext.disabled = true;
+      return;
+    }
+
+    toast("Respuesta registrada ✅", "Puedes pasar a la siguiente carta ▶");
+    btnNext.disabled = false;
+  });
+
+  renderMatch();
+}
+function drawGraph(q){
+  const canvas = $("#gCanvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+
+  const xmin = q.graph.xmin, xmax = q.graph.xmax;
+  const a = q.graph.a, b = q.graph.b;
+  const fn = getFn(q.graph.fn);
+
+  const N = 400;
+  const xs = [], ys = [];
+  let ymin=Infinity, ymax=-Infinity;
+  for(let i=0;i<=N;i++){
+    const x = xmin + (xmax-xmin)*i/N;
+    const y = fn(x);
+    xs.push(x); ys.push(y);
+    ymin = Math.min(ymin, y);
+    ymax = Math.max(ymax, y);
+  }
+  const pad = 0.12*(ymax-ymin || 1);
+  ymin -= pad; ymax += pad;
+
+  const mx = (x)=> ( (x-xmin)/(xmax-xmin) )*(W-70) + 50;
+  const my = (y)=> H-30 - ( (y-ymin)/(ymax-ymin) )*(H-55);
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle="rgba(148,163,184,.45)";
+  ctx.lineWidth=1;
+  for(let gx=0;gx<=6;gx++){
+    const x = 50 + gx*(W-70)/6;
+    ctx.beginPath(); ctx.moveTo(x,10); ctx.lineTo(x,H-30); ctx.stroke();
+  }
+  for(let gy=0;gy<=4;gy++){
+    const y = 10 + gy*(H-40)/4;
+    ctx.beginPath(); ctx.moveTo(50,y); ctx.lineTo(W-20,y); ctx.stroke();
+  }
+
+  ctx.strokeStyle="rgba(15,23,42,.7)";
+  ctx.lineWidth=1.3;
+  const y0 = my(0);
+  ctx.beginPath(); ctx.moveTo(50, y0); ctx.lineTo(W-20, y0); ctx.stroke();
+  if(xmin<=0 && xmax>=0){
+    const x0 = mx(0);
+    ctx.beginPath(); ctx.moveTo(x0,10); ctx.lineTo(x0,H-30); ctx.stroke();
+  }
+
+  ctx.fillStyle="rgba(37,99,235,.13)";
+  ctx.beginPath();
+  ctx.moveTo(mx(a), y0);
+  for(let i=0;i<=N;i++){
+    const x = xs[i];
+    if(x<a || x>b) continue;
+    ctx.lineTo(mx(x), my(ys[i]));
+  }
+  ctx.lineTo(mx(b), y0);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.strokeStyle="rgba(2,132,199,.95)";
+  ctx.lineWidth=2.2;
+  ctx.beginPath();
+  for(let i=0;i<=N;i++){
+    const X = mx(xs[i]), Y = my(ys[i]);
+    if(i===0) ctx.moveTo(X,Y); else ctx.lineTo(X,Y);
+  }
+  ctx.stroke();
+
+  drawMarker(ctx, mx(a), 16, "a");
+  drawMarker(ctx, mx(b), 16, "b");
+
+  ctx.fillStyle="rgba(71,85,105,.95)";
+  ctx.font="12px system-ui";
+  ctx.fillText(`x`, W-28, y0-6);
+  ctx.fillText(`${q.graph.yLabel||"f(x)"}`, 12, 18);
+}
+
+function drawMarker(ctx, x, top, label){
+  ctx.save();
+  ctx.fillStyle="rgba(245,158,11,.95)";
+  ctx.strokeStyle="rgba(180,83,9,.9)";
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.roundRect(x-12, top, 24, 18, 9);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle="#fff";
+  ctx.font="12px system-ui";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText(label, x, top+9);
+  ctx.restore();
+}
+
+CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){
+  const rr = Math.min(r, w/2, h/2);
+  this.beginPath();
+  this.moveTo(x+rr,y);
+  this.arcTo(x+w,y, x+w,y+h, rr);
+  this.arcTo(x+w,y+h, x,y+h, rr);
+  this.arcTo(x,y+h, x,y, rr);
+  this.arcTo(x,y, x+w,y, rr);
+  this.closePath();
+  return this;
+};
+
+function getFn(name){
+  switch(name){
+    case "sin1": return (x)=>Math.sin(x);
+    case "neg_bump": return (x)=> -0.6 - 1.4*Math.exp(-((x-3)*(x-3))/1.3);
+    case "linear": return (x)=> 0.6 + 0.55*x;
+    case "cross": return (x)=> 0.35*(x*x*x) - 0.8*x;
+    case "curvy": return (x)=> 0.2 + 0.6*(x-2)*(x-2) + 0.2*Math.sin(2*x);
+    case "cloudy": return (t)=> 0.9 + 0.25*Math.sin(t/1.6) - 0.55*Math.exp(-((t-6)*(t-6))/1.0) + 0.25*Math.exp(-((t-9.3)*(t-9.3))/0.7);
+    case "flow_pulse": return (t)=> 0.6 + 2.5*Math.exp(-((t-3)*(t-3))/0.7);
+    case "load_like": return (t)=> 0.4 + 0.45*Math.sin(t) + 0.25*Math.exp(-((t-4)*(t-4))/0.8);
+    case "accum_hint": return (t)=> 0.2 + 0.6*Math.exp(-((t-2.2)*(t-2.2))/0.6) + 0.35*Math.exp(-((t-4.4)*(t-4.4))/0.6);
+    default: return (x)=>Math.sin(x);
+  }
+}
+
+function grade05(score){ return round((score/50)*5, 1); }
+
+function showResults(){
+  if(!st.started){ toast("Sin iniciar", "Registra tu nombre y comienza el examen."); return; }
+  const done = Object.keys(st.answers).length;
+  const g = grade05(st.score||0);
+
+  const perSuit = {concept:[0,0], technique:[0,0], application:[0,0], graph:[0,0]};
+  for(const q of QUESTIONS){
+    const a = st.answers[q.id];
+    if(a){
+      perSuit[q.suit][1] += 1;
+      if(a.correct) perSuit[q.suit][0] += 1;
+    }
+  }
+  const rows = Object.entries(perSuit).map(([k, v])=>`<tr><td>${escapeHtml(SUITS[k].sym)} ${escapeHtml(SUITS[k].name)}</td><td style="text-align:right">${v[0]} / ${v[1]}</td></tr>`).join("");
+
+  const list = QUESTIONS.map((q, i)=>{
+    const a = st.answers[q.id];
+    const badge = a ? (a.correct ? "✅" : "❌") : "—";
+    const you = (q.type==="match") ? "" : (a ? q.options[a.choice] : "");
+    const corr = (q.type==="match") ? "" : q.options[q.answer];
+    const exp = q.explain || "";
+    const more = (q.type==="match" && a?.details) ? `Pares correctos: ${a.details.goodPairs}/${q.pairs.length}.` : "";
+    return `
+      <div class="panel" style="margin-top:10px;">
+        <div class="panelBody">
+          <div class="row" style="justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div style="font-weight:900;">${badge} ${i+1}. ${escapeHtml(q.stem)}</div>
+              <div class="hint" style="margin-top:6px;">
+                <b>Categoría:</b> ${escapeHtml(SUITS[q.suit].name)} ${SUITS[q.suit].sym}
+                ${q.type==="match" ? "" : `<br><b>Tu respuesta:</b> ${escapeHtml(you||"Sin respuesta")}<br><b>Correcta:</b> ${escapeHtml(corr||"—")}`}
+                ${more ? `<br><b>${escapeHtml(more)}</b>` : ""}
+              </div>
+              <div style="margin-top:8px;"><b>Retroalimentación:</b> ${escapeHtml(exp)}</div>
+            </div>
+            <div class="badge"><span aria-hidden="true">🔎</span><span><strong>${escapeHtml(q.id)}</strong></span></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  qCard.innerHTML = `
+    <div class="row" style="justify-content:space-between; align-items:flex-start;">
+      <div>
+        <h3 style="margin:0;">🧾 Resultados del examen</h3>
+        <div class="hint">Estudiante: <b>${escapeHtml(st.student.name||"—")}</b> · Contestadas: <b>${done}</b>/50</div>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnPrintEvidence" type="button">Descargar certificado en HTML como evidencia</button>
+        <button class="btn" id="btnDownloadJSON" type="button" hidden aria-hidden="true">Descargar JSON 📦</button>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:12px;">
+      <div class="panel">
+        <div class="panelBody">
+          <div class="kpis">
+            <div class="kpi">
+              <div class="lab">🎯 Puntaje</div>
+              <div class="val">${st.score||0} / 50</div>
+              <div class="tiny">1 punto por carta</div>
+            </div>
+            <div class="kpi">
+              <div class="lab">📌 Calificación (0–5)</div>
+              <div class="val">${g} / 5</div>
+              <div class="tiny">Escala proporcional</div>
+            </div>
+          </div>
+          <div class="callout" style="margin-top:12px;">
+            <b>Interpretación:</b> revisa especialmente las preguntas incorrectas para reforzar TFC, unidades y significado físico de la integral.
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panelBody">
+          <div style="font-weight:900; margin-bottom:6px;">📊 Desempeño por categoría</div>
+          <table style="width:100%; border-collapse:collapse;">
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="hint" style="margin-top:8px;">Consejo: si fallas en ♠, practica interpretación de áreas y aproximaciones numéricas.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="callout"><b>Detalle de respuestas:</b> correctas/incorrectas + retroalimentación por pregunta.</div>
+      ${list}
+    </div>
+  `;
+
+  $("#btnPrintEvidence").addEventListener("click", openPrintableEvidence);
+  $("#btnDownloadJSON").addEventListener("click", downloadJSONResults);
+
+  feedbackEl.style.display="none";
+  btnNext.disabled = true;
+}
+
+function buildEvidenceHTML(){
+  const now = new Date().toLocaleString();
+  const score = st.score||0;
+  const g = grade05(score);
+  const esc = escapeHtml;
+
+  const rows = QUESTIONS.map((q, i)=>{
+    const a = st.answers[q.id];
+    const ok = a?.correct;
+    const badge = ok ? "✅" : (a ? "❌" : "—");
+    const your = (q.type==="match") ? (a?.details ? `Pares correctos: ${a.details.goodPairs}/${q.pairs.length}` : "Sin respuesta") : (a ? q.options[a.choice] : "Sin respuesta");
+    const corr = (q.type==="match") ? "Todas las parejas correctas" : q.options[q.answer];
+    return `
+      <tr>
+        <td style="width:52px; font-weight:800;">${i+1}</td>
+        <td style="width:58px; font-weight:900;">${badge}</td>
+        <td>
+          <div style="font-weight:900;">${esc(q.stem)}</div>
+          <div style="margin-top:6px; color:#475569;">
+            <b>Categoría:</b> ${esc(SUITS[q.suit].name)} ${SUITS[q.suit].sym}<br>
+            <b>Tu respuesta:</b> ${esc(your)}<br>
+            <b>Correcta:</b> ${esc(corr)}<br>
+            <b>Retroalimentación:</b> ${esc(q.explain||"")}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidencia — EcoIntegral (Examen)</title>
+<style>
+  :root{--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--soft:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff}
+  .page{max-width: 920px; margin: 26px auto; padding: 22px; border:1px solid var(--line); border-radius: 14px}
+  header{display:flex; justify-content:space-between; gap:12px; align-items:flex-start; border-bottom:1px solid var(--line); padding-bottom:12px}
+  h1{margin:0; font-size:18px}
+  .meta{color:var(--muted); font-size:12.5px; line-height:1.4}
+  .kpi{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-top:12px}
+  .box{border:1px solid var(--line); border-radius:12px; padding:12px}
+  .lab{color:var(--muted); font-size:12px}
+  .val{font-weight:900; font-size:16px; margin-top:6px}
+  table{width:100%; border-collapse:collapse; margin-top:14px}
+  td,th{border-bottom:1px solid var(--line); padding:10px 8px; vertical-align:top; font-size:12.8px}
+  th{text-align:left; color:var(--muted)}
+  .note{margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); color:var(--ink); font-size:12.8px}
+  .auth{margin-top:12px; color:#64748b; font-size:11px; text-align:right}
+  @media print{ .page{border:none; margin:0; padding:0} }
+
+  /* Vistas (inicio vs juego) */
+  body[data-view="auth"] .grid{ grid-template-columns: 1fr; }
+  body[data-view="auth"] #stage{ display:none; }
+  body[data-view="auth"] .leftPanel{ max-width: 980px; margin: 0 auto; }
+  body[data-view="game"] .authOnly{ display:none !important; }
+  body[data-view="auth"] .gameOnly{ display:none !important; }
+
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>EcoIntegral — Evidencia del Examen (Cálculo Integral) 🧮🌱</h1>
+        <div class="meta">
+          Estudiante: <b>${esc(st.student.name||"—")}</b><br>
+          Fecha y hora: ${esc(now)}<br>
+          Total: 50 preguntas · 1 punto c/u
+        </div>
+      </div>
+      <div class="meta" style="text-align:right;">
+        <b>Autoría:</b> Aslin Gonzalo Botello Plata
+      </div>
+    </header>
+
+    <div class="kpi">
+      <div class="box"><div class="lab">🎯 Puntaje</div><div class="val">${score} / 50</div></div>
+      <div class="box"><div class="lab">📌 Calificación (0–5)</div><div class="val">${g} / 5</div></div>
+      <div class="box"><div class="lab">🧭 Contestadas</div><div class="val">${Object.keys(st.answers).length} / 50</div></div>
+    </div>
+
+    <div class="note">
+      <b>Uso como evidencia:</b> abre “Imprimir” en el navegador y selecciona “Guardar como PDF” si necesitas adjuntar el documento.
+    </div>
+
+    <table>
+      <thead><tr><th>#</th><th>Estado</th><th>Detalle</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+
+    <div class="auth">Documento generado localmente (offline-first).</div>
+  </div>
+</body>
+</html>`;
+}
+
+function openPrintableEvidence(){
+  const html = buildEvidenceHTML();
+  const w = window.open("", "_blank");
+  if(!w){
+    const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+    downloadBlob("evidencia_examen_ecointegral_imprimible.html", blob);
+    toast("Evidencia", "El navegador bloqueó la ventana. Se descargó el HTML imprimible.");
+    return;
+  }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>{ try{ w.print(); }catch(_){ } }, 450);
+  toast("Evidencia", "Se abrió la vista imprimible. Puedes guardar como PDF.");
+}
+
+function downloadBlob(filename, blob){
+  const a=document.createElement("a");
+  const url=URL.createObjectURL(blob);
+  a.href=url; a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+
+function downloadJSONResults(){
+  const payload = {
+    app:"EcoIntegral-Examen",
+    version:"v1",
+    student: st.student.name,
+    score: st.score||0,
+    grade05: grade05(st.score||0),
+    answered: Object.keys(st.answers||{}).length,
+    total: 50,
+    createdAt: st.createdAt,
+    exportedAt: Date.now(),
+    answers: st.answers
+  };
+  const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json;charset=utf-8"});
+  const safe = (st.student.name||"estudiante").replaceAll(/[^\\p{L}\\p{N}\\s._-]+/gu,"").replaceAll(/\\s+/g,"_").slice(0,60) || "estudiante";
+  downloadBlob(`resultados_ecointegral_${safe}.json`, blob);
+  toast("Descarga", "Se descargó el JSON con el registro de respuestas.");
+}
+</script>
+</body>
+</html>
